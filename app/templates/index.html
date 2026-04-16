@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Campus Cart Secure{% endblock %}
+
+{% block content %}
+<section class="hero-panel p-4 p-md-5 rounded-4 shadow-sm mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <p class="text-uppercase small fw-semibold tracking">Made in Kenya</p>
+            <h1 class="display-5 fw-bold">Welcome to DuKa.</h1>
+            <p class="lead text-secondary">Shop smarter with a secure marketplace built for students and staff. Find
+                everything you need in one place.</p>
+            <div class="d-flex gap-3 flex-wrap">
+                <a class="btn btn-primary btn-lg" href="{{ url_for('shop.catalog') }}">Browse Products</a>
+                {% if not current_user %}
+                <a class="btn btn-outline-dark btn-lg" href="{{ url_for('auth.register') }}">Create Account</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h3 mb-0">Featured Products</h2>
+        <a href="{{ url_for('shop.catalog') }}" class="link-dark fw-semibold">View all</a>
+    </div>
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h3 class="h5 card-title">{{ product.name }}</h3>
+                    <p class="text-secondary">{{ product.description[:100] }}{% if product.description|length > 100
+                        %}...{% endif %}</p>
+                    <p class="fw-bold mb-3">${{ '%.2f'|format(product.price) }}</p>
+                    <a href="{{ url_for('shop.product_detail', product_id=product.id) }}"
+                        class="btn btn-outline-primary">View Product</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p>No products available yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

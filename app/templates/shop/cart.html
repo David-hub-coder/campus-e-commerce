@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Your Cart | Campus Cart Secure{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Your Cart</h1>
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>${{ '%.2f'|format(item.product.price) }}</td>
+                        <td>${{ '%.2f'|format(item.product.price * item.quantity) }}</td>
+                        <td class="text-end">
+                            <form method="post" action="{{ url_for('shop.remove_from_cart', item_id=item.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <strong>Total: ${{ '%.2f'|format(total) }}</strong>
+            <a href="{{ url_for('shop.checkout') }}" class="btn btn-primary">Proceed to Checkout</a>
+        </div>
+        {% else %}
+        <p class="mb-0">Your cart is empty.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

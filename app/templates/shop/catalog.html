@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Catalog | Campus Cart Secure{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+        <h1 class="h2 mb-1">Product Catalog</h1>
+        <p class="text-secondary mb-0">Browse the latest academic and campus essentials.</p>
+    </div>
+    <form method="get" class="d-flex gap-2" role="search">
+        <input type="text" name="q" class="form-control" placeholder="Search products" value="{{ query }}" maxlength="100">
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+    </form>
+</div>
+
+{% if query %}
+    <p class="text-secondary">Showing results for "{{ query }}"</p>
+{% endif %}
+
+<div class="row g-4">
+    {% for product in products %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h2 class="h5 card-title">{{ product.name }}</h2>
+                <p class="card-text text-secondary">{{ product.description[:120] }}{% if product.description|length > 120 %}...{% endif %}</p>
+                <p class="fw-bold">${{ '%.2f'|format(product.price) }}</p>
+                <a href="{{ url_for('shop.product_detail', product_id=product.id) }}" class="btn btn-primary">View</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>No matching products found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

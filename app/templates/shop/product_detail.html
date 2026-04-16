@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} | Campus Cart Secure{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4 p-lg-5">
+                <p class="text-uppercase small fw-semibold tracking text-secondary">Product Details</p>
+                <h1 class="mb-3">{{ product.name }}</h1>
+                <p class="text-secondary">Stock available: {{ product.stock }}</p>
+                <div class="product-description mb-4">{{ product.description }}</div>
+                <p class="display-6 fw-bold">${{ '%.2f'|format(product.price) }}</p>
+                {% if current_user %}
+                <form method="post" action="{{ url_for('shop.add_to_cart', product_id=product.id) }}" class="d-flex gap-2 align-items-center flex-wrap">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="number" min="1" max="{{ product.stock }}" value="1" name="quantity" class="form-control qty-input" required>
+                    <button type="submit" class="btn btn-success" {% if product.stock == 0 %}disabled{% endif %}>Add to Cart</button>
+                </form>
+                {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Login to purchase</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
